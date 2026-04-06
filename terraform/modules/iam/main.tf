@@ -169,3 +169,19 @@ resource "aws_iam_role_policy_attachment" "ec2_app_access" {
   role       = aws_iam_role.ec2_instance.name
   policy_arn = aws_iam_policy.app_access.arn
 }
+
+# IAM User - andrew.dunlap
+resource "aws_iam_user" "andrew_dunlap" {
+  name = "andrew.dunlap"
+  path = "/"
+
+  tags = {
+    Name        = "andrew.dunlap"
+    Environment = var.environment
+  }
+}
+
+resource "aws_iam_user_policy_attachment" "andrew_dunlap_app_access" {
+  user       = aws_iam_user.andrew_dunlap.name
+  policy_arn = aws_iam_policy.app_access.arn
+}
